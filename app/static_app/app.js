@@ -13,9 +13,9 @@ if (typeof BigInt !== 'undefined') {
 }
 
 // Application State
-const DEP_DISPLAY = { '69': '69 — Rhône (Lyon)', '38': '38 — Isère (Grenoble)', '44': '44 — Loire-Atlantique (Nantes)', '76': '76 — Seine-Maritime (Rouen)', '34': '34 — Hérault (Montpellier)' };
-const DEP_SHORT = { '69': 'Rhône (69)', '38': 'Isère (38)', '44': 'Loire-Atlantique (44)', '76': 'Seine-Maritime (76)', '34': 'Hérault (34)' };
-const DEP_CONTEXT = { '69': 'Rhône (Lyon & Métropole)', '38': 'Isère (Grenoble & Métropole)', '44': 'Loire-Atlantique (Nantes)', '76': 'Seine-Maritime (Rouen)', '34': 'Hérault (Montpellier)' };
+const DEP_DISPLAY = { '69': '69 — Rhône (Lyon)', '38': '38 — Isère (Grenoble)', '44': '44 — Loire-Atlantique (Nantes)', '76': '76 — Seine-Maritime (Rouen)', '34': '34 — Hérault (Montpellier)', '75': '75 — Paris (Île-de-France)', '77': '77 — Seine-et-Marne (Île-de-France)', '78': '78 — Yvelines (Île-de-France)', '91': '91 — Essonne (Île-de-France)', '92': '92 — Hauts-de-Seine (Île-de-France)', '93': '93 — Seine-Saint-Denis (Île-de-France)', '94': '94 — Val-de-Marne (Île-de-France)', '95': '95 — Val-d’Oise (Île-de-France)' };
+const DEP_SHORT = { '69': 'Rhône (69)', '38': 'Isère (38)', '44': 'Loire-Atlantique (44)', '76': 'Seine-Maritime (76)', '34': 'Hérault (34)', '75': 'Paris (75)', '77': 'Seine-et-Marne (77)', '78': 'Yvelines (78)', '91': 'Essonne (91)', '92': 'Hauts-de-Seine (92)', '93': 'Seine-Saint-Denis (93)', '94': 'Val-de-Marne (94)', '95': 'Val-d’Oise (95)' };
+const DEP_CONTEXT = { '69': 'Rhône (Lyon & Métropole)', '38': 'Isère (Grenoble & Métropole)', '44': 'Loire-Atlantique (Nantes)', '76': 'Seine-Maritime (Rouen)', '34': 'Hérault (Montpellier)', '75': 'Paris (Île-de-France)', '77': 'Seine-et-Marne (Île-de-France)', '78': 'Yvelines (Île-de-France)', '91': 'Essonne (Île-de-France)', '92': 'Hauts-de-Seine (Île-de-France)', '93': 'Seine-Saint-Denis (Île-de-France)', '94': 'Val-de-Marne (Île-de-France)', '95': 'Val-d’Oise (Île-de-France)' };
 const state = {
   manifest: null,
   activeTerritory: { mode: 'chunks', chunkIds: [], dep: '69', cp: null, range: [69001, 69009] },
@@ -9145,7 +9145,7 @@ const SOURCE_METADATA_MAP = {
   'Score Composite TeZeLoMa': { file: 'Calcul composite (BDNB ADEME + WFS Grand Lyon / Cerema)', producer: 'Collectif TeZeLoMa', mode: 'etl', coverage: 'Lyon (69) & Grenoble (38)' },
   'Data Grand Lyon WFS': { file: 'ilots_chaleur_urbains.geojson & encadrement_loyers.geojson', producer: 'Métropole de Lyon (Data Grand Lyon)', mode: 'wfs', coverage: '69 — Métropole de Lyon' },
   'DGFiP MAJIC / RNE': { file: 'csv/proprietaire.csv + API recherche-entreprises.api.gouv.fr', producer: 'DGFiP MAJIC / DINUM RNE', mode: 'api', coverage: 'France entière' },
-  'DGFiP MAJIC': { file: 'csv/rel_batiment_groupe_proprietaire.csv + csv/proprietaire.csv', producer: 'DGFiP (Fichiers Fonciers MAJIC)', mode: 'csv', coverage: 'Départements 69, 38, 44, 76 & 34' },
+  'DGFiP MAJIC': { file: 'csv/rel_batiment_groupe_proprietaire.csv + csv/proprietaire.csv', producer: 'DGFiP (Fichiers Fonciers MAJIC)', mode: 'csv', coverage: 'Départements 69, 38, 44, 76, 34 & Île-de-France (75, 77, 78, 91-95)' },
   'DGFiP MAJIC / INSEE': { file: 'csv/proprietaire.csv', producer: 'DGFiP MAJIC / INSEE', mode: 'csv', coverage: 'France entière' },
   'ANCT / BDNB': { file: 'csv/batiment_groupe_qpv.csv', producer: 'ANCT (Politique de la Ville)', mode: 'csv', coverage: 'France entière' },
   'Ministère du Logement (RPLS)': { file: 'csv/batiment_groupe_rpls.csv', producer: 'Ministère du Logement (RPLS)', mode: 'csv', coverage: 'France entière' },
@@ -9387,7 +9387,7 @@ const EXTRA_DISPLAYABLE_VARIABLES = [
     sourceFile: 'csv/proprietaire.csv',
     producer: 'DGFiP (Fichiers Fonciers MAJIC)',
     retrievalMode: 'parquet',
-    coverage: 'Départements 69, 38, 44, 76 & 34',
+    coverage: 'Départements 69, 38, 44, 76, 34 & Île-de-France (75, 77, 78, 91-95)',
     isFilter: false,
     isDisplay: true,
     isLandlord: true,
@@ -9402,7 +9402,7 @@ const EXTRA_DISPLAYABLE_VARIABLES = [
     sourceFile: 'csv/rel_batiment_groupe_proprietaire.csv',
     producer: 'DGFiP (Fichiers Fonciers MAJIC)',
     retrievalMode: 'parquet',
-    coverage: 'Départements 69, 38, 44, 76 & 34',
+    coverage: 'Départements 69, 38, 44, 76, 34 & Île-de-France (75, 77, 78, 91-95)',
     isFilter: false,
     isDisplay: true,
     isLandlord: true,
@@ -9639,7 +9639,7 @@ function isBaseBuildingColumn(colKey) {
 
 function getActiveDepartmentCode() {
   const bDept = state.buildings && state.buildings.length > 0 ? state.buildings[0].departement : null;
-  if (bDept && /^(69|38|44|76|34)$/.test(String(bDept))) return String(bDept);
+  if (bDept && /^(69|38|44|76|34|75|77|78|91|92|93|94|95)$/.test(String(bDept))) return String(bDept);
   return '69';
 }
 
@@ -9699,7 +9699,7 @@ function getSourceDownloadInfo(item) {
       isComputed: false,
       url: 'https://www.data.gouv.fr/datasets/base-de-donnees-nationale-des-batiments-bdnb/',
       label: 'Portail BDNB (data.gouv.fr)',
-      title: `Portail national BDNB (tous départements) pour ${src}. Pour le lien direct vers l'archive CSV d'un département précis (69, 38, 44, 76, 34), consultez la vue « Référentiels Bruts & Territoires » (section Géo).`,
+      title: `Portail national BDNB (tous départements) pour ${src}. Pour le lien direct vers l'archive CSV d'un département précis (69, 38, 44, 76, 34, 75, 77, 78, 91-95), consultez la vue « Référentiels Bruts & Territoires » (section Géo).`,
     };
   }
   return { isComputed: false, url: null, label: '', title: '' };

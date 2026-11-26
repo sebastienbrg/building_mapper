@@ -70,6 +70,62 @@ DEPT_CONFIGS = {
         "communes": None,
         "postal_codes": None,
     },
+    "75": {
+        "label": "75 — Paris",
+        "zip_path": ROOT_DIR / "data" / "bdnb_2025_07_a_dep75" / "open_data_millesime_2025-07-a_dep75_csv.zip",
+        "extract_dir": ROOT_DIR / "data" / "bdnb_2025_07_a_dep75" / "extracted_csv",
+        "communes": None,
+        "postal_codes": None,
+    },
+    "77": {
+        "label": "77 — Seine-et-Marne",
+        "zip_path": ROOT_DIR / "data" / "bdnb_2025_07_a_dep77" / "open_data_millesime_2025-07-a_dep77_csv.zip",
+        "extract_dir": ROOT_DIR / "data" / "bdnb_2025_07_a_dep77" / "extracted_csv",
+        "communes": None,
+        "postal_codes": None,
+    },
+    "78": {
+        "label": "78 — Yvelines",
+        "zip_path": ROOT_DIR / "data" / "bdnb_2025_07_a_dep78" / "open_data_millesime_2025-07-a_dep78_csv.zip",
+        "extract_dir": ROOT_DIR / "data" / "bdnb_2025_07_a_dep78" / "extracted_csv",
+        "communes": None,
+        "postal_codes": None,
+    },
+    "91": {
+        "label": "91 — Essonne",
+        "zip_path": ROOT_DIR / "data" / "bdnb_2025_07_a_dep91" / "open_data_millesime_2025-07-a_dep91_csv.zip",
+        "extract_dir": ROOT_DIR / "data" / "bdnb_2025_07_a_dep91" / "extracted_csv",
+        "communes": None,
+        "postal_codes": None,
+    },
+    "92": {
+        "label": "92 — Hauts-de-Seine",
+        "zip_path": ROOT_DIR / "data" / "bdnb_2025_07_a_dep92" / "open_data_millesime_2025-07-a_dep92_csv.zip",
+        "extract_dir": ROOT_DIR / "data" / "bdnb_2025_07_a_dep92" / "extracted_csv",
+        "communes": None,
+        "postal_codes": None,
+    },
+    "93": {
+        "label": "93 — Seine-Saint-Denis (Aubervilliers)",
+        "zip_path": ROOT_DIR / "data" / "bdnb_2025_07_a_dep93" / "open_data_millesime_2025-07-a_dep93_csv.zip",
+        "extract_dir": ROOT_DIR / "data" / "bdnb_2025_07_a_dep93" / "extracted_csv",
+        "communes": None,
+        "postal_codes": None,
+    },
+    "94": {
+        "label": "94 — Val-de-Marne",
+        "zip_path": ROOT_DIR / "data" / "bdnb_2025_07_a_dep94" / "open_data_millesime_2025-07-a_dep94_csv.zip",
+        "extract_dir": ROOT_DIR / "data" / "bdnb_2025_07_a_dep94" / "extracted_csv",
+        "communes": None,
+        "postal_codes": None,
+    },
+    "95": {
+        "label": "95 — Val-d'Oise",
+        "zip_path": ROOT_DIR / "data" / "bdnb_2025_07_a_dep95" / "open_data_millesime_2025-07-a_dep95_csv.zip",
+        "extract_dir": ROOT_DIR / "data" / "bdnb_2025_07_a_dep95" / "extracted_csv",
+        "communes": None,
+        "postal_codes": None,
+    },
 }
 
 BDNB_URL = (

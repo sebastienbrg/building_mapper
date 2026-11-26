@@ -1,5 +1,5 @@
 // Service Worker for TezeloMap Offline PWA
-const CACHE_NAME = 'tezelomap-shell-v4';
+const CACHE_NAME = 'tezelomap-shell-v5';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

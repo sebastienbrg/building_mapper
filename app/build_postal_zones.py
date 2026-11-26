@@ -216,10 +216,20 @@ def main():
         "44": "Loire-Atlantique (44)",
         "76": "Seine-Maritime (76)",
         "34": "Hérault (34)",
+        "75": "Paris (75)",
+        "77": "Seine-et-Marne (77)",
+        "78": "Yvelines (78)",
+        "91": "Essonne (91)",
+        "92": "Hauts-de-Seine (92)",
+        "93": "Seine-Saint-Denis (93)",
+        "94": "Val-de-Marne (94)",
+        "95": "Val-d'Oise (95)",
     }
     for dep, dep_label in EXTRA_DEPS.items():
         print(f"Fetching communes of {dep_label}...")
         url = f"https://geo.api.gouv.fr/communes?codeDepartement={dep}&fields=nom,code,codesPostaux,population&format=geojson&geometry=contour"
+        if dep == "75":  # Paris: one zone per arrondissement instead of the single commune 75056
+            url += "&type=arrondissement-municipal"
         for feat in fetch_json(url)["features"]:
             code_insee = feat["properties"]["code"]
             codes_postaux = feat["properties"].get("codesPostaux", [])

@@ -42,6 +42,14 @@ DEP_LABELS = {
     "44": "44 — Loire-Atlantique",
     "76": "76 — Seine-Maritime",
     "34": "34 — Hérault",
+    "75": "75 — Paris",
+    "77": "77 — Seine-et-Marne",
+    "78": "78 — Yvelines",
+    "91": "91 — Essonne",
+    "92": "92 — Hauts-de-Seine",
+    "93": "93 — Seine-Saint-Denis",
+    "94": "94 — Val-de-Marne",
+    "95": "95 — Val-d'Oise",
 }
 
 
